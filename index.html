@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f3ea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Restaurant Wishlist">
+    <title>Restaurant Wishlist</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Session">
+        <div>
+          <p class="eyebrow">Restaurant Wishlist</p>
+          <input id="sessionTitle" class="title-input" autocomplete="off" value="Where should we eat?" aria-label="Session title">
+        </div>
+        <button id="closeToggle" class="icon-button" type="button" aria-label="Close voting" title="Close voting">
+          <svg aria-hidden="true"><use href="#lock-open"></use></svg>
+        </button>
+      </section>
+
+      <section class="summary-band" aria-live="polite">
+        <div>
+          <p id="summaryText" class="summary-text">Add restaurants or cuisines to start voting.</p>
+          <p id="sessionMeta" class="session-meta">Open vote</p>
+        </div>
+        <button id="copyLink" class="share-button" type="button">
+          <svg aria-hidden="true"><use href="#share"></use></svg>
+          <span>Share</span>
+        </button>
+      </section>
+
+      <section class="panel">
+        <div class="segmented" role="radiogroup" aria-label="Suggestion type">
+          <button id="kindRestaurant" class="segment is-active" type="button" role="radio" aria-checked="true">
+            <svg aria-hidden="true"><use href="#fork"></use></svg>
+            <span>Restaurant</span>
+          </button>
+          <button id="kindCuisine" class="segment" type="button" role="radio" aria-checked="false">
+            <svg aria-hidden="true"><use href="#globe"></use></svg>
+            <span>Cuisine</span>
+          </button>
+        </div>
+
+        <form id="suggestionForm" class="add-row">
+          <input id="suggestionInput" type="text" autocomplete="off" placeholder="Restaurant name" aria-label="Suggestion">
+          <button class="add-button" type="submit" aria-label="Add suggestion" title="Add suggestion">
+            <svg aria-hidden="true"><use href="#plus"></use></svg>
+          </button>
+        </form>
+
+        <div id="recentWrap" class="recent-wrap" hidden>
+          <div id="recentList" class="recent-list" aria-label="Recent suggestions"></div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel options-panel" aria-labelledby="optionsHeading">
+          <div class="section-heading">
+            <h2 id="optionsHeading">Vote</h2>
+            <span id="optionCount" class="count-pill">0</span>
+          </div>
+          <div id="optionsList" class="options-list"></div>
+          <div id="emptyState" class="empty-state">
+            <svg aria-hidden="true"><use href="#fork"></use></svg>
+            <p>No suggestions yet</p>
+          </div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="resultHeading">
+          <div class="section-heading">
+            <h2 id="resultHeading">Result</h2>
+            <span id="statusPill" class="status-pill">Open</span>
+          </div>
+          <div id="leaderBoard" class="leader-board"></div>
+          <div class="action-row">
+            <button id="newSession" class="secondary-button" type="button">
+              <svg aria-hidden="true"><use href="#spark"></use></svg>
+              <span>New</span>
+            </button>
+            <button id="saveLocal" class="secondary-button" type="button">
+              <svg aria-hidden="true"><use href="#save"></use></svg>
+              <span>Save</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="fork" viewBox="0 0 24 24"><path d="M7 2v8m4-8v8M5 2v6a4 4 0 0 0 8 0V2m-4 12v8M17 2v20m0-20c2.2 1.5 3.3 3.7 3.3 6.6 0 2.6-1.1 4.4-3.3 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-18c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9m0-18C9.8 5.4 8.7 8.4 8.7 12s1.1 6.6 3.3 9M3.6 9h16.8M3.6 15h16.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="share" viewBox="0 0 24 24"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="lock-open" viewBox="0 0 24 24"><path d="M7 11h11v9H7zM9 11V8a4 4 0 0 1 7.5-1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><path d="M7 11h10v9H7zM9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3 9.8 9.8 3 12l6.8 2.2L12 21l2.2-6.8L21 12l-6.8-2.2L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M5 4h12l2 2v14H5zM8 4v6h8V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
